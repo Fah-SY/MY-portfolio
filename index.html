@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyan &amp; Mint Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f0fdfa;
+      --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #cffafe 55%, #f0fdfa 100%);
+      --surface: rgba(255, 255, 255, 0.94);
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #06b6d4;
+      --cyan-dark: #0891b2;
+      --cyan-soft: #cffafe;
+      --mint: #10b981;
+      --mint-dark: #059669;
+      --mint-soft: #d1fae5;
+      --border: rgba(6, 182, 212, 0.22);
+      --shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px var(--border);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 9999px;
+      --font-head: 'Fredoka', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-head {
+      font-family: var(--font-head);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, var(--cyan), var(--mint));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-main:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-main:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sub {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      background: #ecfeff;
+      color: #155e75;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background-color 0.14s ease, transform 0.14s ease;
+    }
+
+    .btn-sub:hover {
+      background: #cffafe;
+    }
+
+    .btn-sub:active {
+      transform: scale(0.97);
+    }
+
+    /* =======================================================================
+       1. Password Gate Lock Screen ('8888')
+       ======================================================================= */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #cffafe 0%, #ecfdf5 55%, #a7f3d0 100%);
+    }
+
+    .lock-screen.unlocked {
+      display: none;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 360px;
+      padding: 26px 22px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.22);
+      text-align: center;
+    }
+
+    .lock-box.shake {
+      animation: lockShake 0.36s ease;
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .lock-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--cyan-soft);
+      color: #155e75;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 10px;
+    }
+
+    .pin-dot {
+      width: 44px;
+      height: 50px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-head);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--cyan-dark);
+    }
+
+    .pin-dot.filled {
+      border-color: var(--cyan);
+      background: #ecfeff;
+    }
+
+    .lock-hint {
+      min-height: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #dc2626;
+      margin-bottom: 12px;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .key-btn {
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 600;
+      transition: background-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .key-btn:hover {
+      background: #ecfeff;
+    }
+
+    .key-btn:active {
+      transform: scale(0.95);
+    }
+
+    .key-btn.action-clear {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .key-btn.action-enter {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      color: #ffffff;
+      border: none;
+    }
+
+    .passcode-direct-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .passcode-direct-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: var(--font-head);
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-align: center;
+      color: var(--text);
+      background: #f8fafc;
+    }
+
+    .passcode-direct-input:focus {
+      outline: 2px solid var(--cyan);
+      border-color: var(--cyan);
+      background: #ffffff;
+    }
+
+    .passcode-code-hint {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Say Hi Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 22px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 48px -14px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-field {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      background: #f8fafc;
+    }
+
+    .modal-field:focus {
+      outline: 2px solid var(--cyan);
+      background: #ffffff;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 75;
+    }
+
+    /* =======================================================================
+       2. Sticky Header & Navigation
+       ======================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-item:hover {
+      background: #ecfeff;
+      color: var(--cyan-dark);
+    }
+
+    /* =======================================================================
+       3. Hero & About Me Section
+       ======================================================================= */
+    .hero {
+      padding: 36px 0 18px;
+    }
+
+    .hero-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+    }
+
+    @media (min-width: 700px) {
+      .hero-title {
+        font-size: 2.65rem;
+      }
+    }
+
+    .section {
+      padding: 32px 0;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .about-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1020px) {
+      .about-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .about-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .tag-cyan {
+      background: var(--cyan-soft);
+      color: #155e75;
+    }
+
+    .tag-mint {
+      background: var(--mint-soft);
+      color: #065f46;
+    }
+
+    .stat-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .card-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    /* Age Card */
+    .age-box {
+      padding: 20px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #ecfeff, #ecfdf5);
+      text-align: center;
+    }
+
+    .age-num {
+      font-family: var(--font-head);
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* Colors Card */
+    .swatches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .swatch-btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      color: #ffffff;
+      text-align: left;
+      transition: transform 0.14s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .swatch-cyan {
+      background: linear-gradient(135deg, #22d3ee, #06b6d4);
+    }
+
+    .swatch-mint {
+      background: linear-gradient(135deg, #34d399, #10b981);
+    }
+
+    .swatch-title {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .swatch-code {
+      font-size: 0.78rem;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    /* Grey Rabbit Card */
+    .rabbit-stage {
+      height: 164px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #f0f9ff 0%, #ecfdf5 100%);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .rabbit-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rabbit-svg {
+      width: 132px;
+      height: 132px;
+      display: block;
+    }
+
+    @keyframes rabbitHopFallback {
+      0% { transform: translateY(0) scale(1, 1); }
+      20% { transform: translateY(3px) scale(1.1, 0.9); }
+      50% { transform: translateY(-42px) scale(0.94, 1.06); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    .rabbit-hop-anim {
+      animation: rabbitHopFallback 0.42s ease;
+    }
+
+    /* Swimming Stroke Race Card */
+    .strokes-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .stroke-btn {
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      background: #ecfeff;
+      color: #155e75;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .stroke-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .pool-box {
+      position: relative;
+      height: 108px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, #38bdf8 0%, #06b6d4 60%, #14b8a6 100%);
+      border: 2px solid #67e8f9;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pool-label {
+      position: absolute;
+      top: 6px;
+      left: 10px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.35);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .finish-strip {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 22px;
+      width: 10px;
+      background: repeating-linear-gradient(
+        180deg,
+        #0f172a 0px,
+        #0f172a 10px,
+        #34d399 10px,
+        #34d399 20px
+      );
+      border-left: 2px solid #ffffff;
+      border-right: 2px solid #ffffff;
+      pointer-events: none;
+    }
+
+    .finish-tag {
+      position: absolute;
+      top: 6px;
+      right: 4px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #34d399;
+      color: #064e3b;
+      font-size: 0.58rem;
+      font-weight: 800;
+      pointer-events: none;
+    }
+
+    .swimmer-wrap {
+      position: absolute;
+      top: 54%;
+      left: 10px;
+      width: 58px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #6ee7b7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(0px, -50%);
+      transition: transform 0.09s ease-out;
+      pointer-events: none;
+    }
+
+    .swimmer-svg {
+      width: 52px;
+      height: 40px;
+      display: block;
+    }
+
+    .swim-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #065f46;
+      min-height: 20px;
+    }
+
+    .stroke-pace-note {
+      font-size: 0.76rem;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 10px;
+      padding: 6px 9px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .shot-modes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .shot-mode-btn {
+      padding: 7px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: #ecfdf5;
+      color: #065f46;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 0.14s ease, transform 0.12s ease;
+    }
+
+    .shot-mode-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .shot-feedback {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f766e;
+      min-height: 20px;
+    }
+
+    /* Basketball Lay-Up Card */
+    .court-box {
+      position: relative;
+      height: 152px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #f8fafc 0%, #ecfeff 72%, #d97706 72%, #b45309 100%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .hoop-area {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      width: 66px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .backboard-panel {
+      width: 10px;
+      height: 36px;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      border-radius: 3px;
+      align-self: flex-end;
+    }
+
+    .rim-bar {
+      width: 34px;
+      height: 5px;
+      background: #ea580c;
+      border-radius: 3px;
+      margin-right: 6px;
+      margin-top: -4px;
+    }
+
+    .net-lines {
+      width: 28px;
+      height: 16px;
+      margin-right: 9px;
+      border-left: 2px dashed rgba(15, 23, 42, 0.45);
+      border-right: 2px dashed rgba(15, 23, 42, 0.45);
+      border-bottom: 2px dashed rgba(15, 23, 42, 0.45);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .hoop-area.ready .rim-bar {
+      background: #10b981;
+      transform: scale(1.12);
+    }
+
+    .ball-drag-btn {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: grab;
+    }
+
+    .ball-drag-btn:active {
+      cursor: grabbing;
+    }
+
+    .ball-svg {
+      width: 42px;
+      height: 42px;
+      display: block;
+    }
+
+    /* =======================================================================
+       4. Projects Section
+       ======================================================================= */
+    .projects-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, var(--cyan), var(--mint));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 780px) {
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .project-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-media {
+      position: relative;
+      height: 176px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.72) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 14px;
+      color: #ffffff;
+    }
+
+    .project-title {
+      font-family: var(--font-head);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .roblox-profile-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      margin: 12px 14px 0;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #ecfeff 0%, #ecfdf5 100%);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    .roblox-profile-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #06b6d4 0%, #f59e0b 65%, #ef4444 100%);
+      color: #ffffff;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.25);
+    }
+
+    .roblox-profile-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .roblox-profile-name {
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .roblox-profile-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .roblox-profile-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .roblox-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: #0f766e;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .project-body {
+      padding: 16px 18px 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .project-footer {
+      padding: 0 18px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-footer .btn-main {
+      flex: 1 1 auto;
+    }
+
+    .close-video-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 90;
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. Password Gate Screen (Passcode: 8888)
+       ===================================================================== -->
+  <section id="lock-screen" class="lock-screen" aria-label="Password Lock Screen">
+    <div id="lock-box" class="lock-box">
+      <div class="lock-badge">Cyan &amp; Mint Access</div>
+      <h1 class="font-head" style="font-size: 1.65rem;">Enter Passcode</h1>
+      <p class="card-note">Use the keypad, type on your keyboard, or enter below.</p>
+
+      <div class="pin-dots" aria-live="polite">
+        <div class="pin-dot" id="dot-0"></div>
+        <div class="pin-dot" id="dot-1"></div>
+        <div class="pin-dot" id="dot-2"></div>
+        <div class="pin-dot" id="dot-3"></div>
+      </div>
+
+      <div id="lock-hint" class="lock-hint"></div>
+
+      <div class="keypad-grid">
+        <button type="button" class="key-btn" data-digit="1">1</button>
+        <button type="button" class="key-btn" data-digit="2">2</button>
+        <button type="button" class="key-btn" data-digit="3">3</button>
+        <button type="button" class="key-btn" data-digit="4">4</button>
+        <button type="button" class="key-btn" data-digit="5">5</button>
+        <button type="button" class="key-btn" data-digit="6">6</button>
+        <button type="button" class="key-btn" data-digit="7">7</button>
+        <button type="button" class="key-btn" data-digit="8">8</button>
+        <button type="button" class="key-btn" data-digit="9">9</button>
+        <button type="button" class="key-btn action-clear" id="pin-clear-btn">Clear</button>
+        <button type="button" class="key-btn" data-digit="0">0</button>
+        <button type="button" class="key-btn action-enter" id="pin-enter-btn">Unlock</button>
+      </div>
+
+      <form id="passcode-direct-form" class="passcode-direct-row" autocomplete="off">
+        <input
+          id="passcode-direct-input"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="••••"
+          aria-label="Direct passcode input"
+          class="passcode-direct-input"
+        />
+        <button type="submit" class="btn-main">Unlock</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. Header & Navigation
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="wrap header-row">
+      <a href="#top" class="brand">
+        <span class="brand-icon">CM</span>
+        <span class="grad-text">CyanMint</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#about" class="nav-item">About Me</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <button type="button" class="btn-sub" id="open-hi-btn">Say Hi</button>
+        <button type="button" class="btn-sub" id="lock-site-btn">Lock</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Say Hi Modal -->
+  <div id="hi-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hi-modal-title">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <h2 id="hi-modal-title" class="font-head" style="font-size: 1.35rem;">Say Hi!</h2>
+        <button type="button" id="close-hi-btn" class="btn-sub" style="padding: 6px 10px;">Close</button>
+      </div>
+      <p class="card-note">Leave a quick friendly note for my portfolio.</p>
+      <form id="hi-form">
+        <input id="hi-name" type="text" class="modal-field" placeholder="Your name" required />
+        <textarea id="hi-message" rows="3" class="modal-field" placeholder="Write a message..." required></textarea>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <button type="submit" class="btn-main" style="flex: 1;">Send Note</button>
+        </div>
+      </form>
+      <div id="hi-confirmation" class="card-note" style="margin-top: 10px; font-weight: 600; color: var(--mint-dark);"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="card hero-card">
+          <span class="tag tag-cyan" style="align-self: flex-start;">Cyan (#06B6D4) &amp; Mint (#10B981)</span>
+          <h1 class="hero-title">
+            Hi, I&apos;m <span class="grad-text">Age <span id="hero-age">12</span></span> — Swimmer, Hoops Player &amp; Maker
+          </h1>
+          <p class="card-note" style="font-size: 0.98rem;">
+            Welcome to my portfolio! Explore my age, favorite colors, grey rabbit, swimming strokes, basketball lay-ups, and projects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. About Me Section
+         ===================================================================== -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title">About Me</h2>
+          <p class="section-sub">Interactive cards for my age, colors, grey rabbit, swimming, and basketball.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Age (Auto-updates every Oct 15 from 2014-10-15) -->
+          <article class="card about-card" id="age-card" style="cursor: pointer;">
+            <div>
+              <div class="meta-bar">
+                <span class="tag tag-cyan">Age</span>
+                <span class="stat-pill">Oct 15</span>
+              </div>
+              <h3 class="font-head">Age <span id="about-age-heading">12</span></h3>
+              <p class="card-note" id="next-bday-text">Updates every October 15 • Click to celebrate</p>
+            </div>
+            <div class="age-box">
+              <div id="age-display" class="age-num grad-text">12</div>
+            </div>
+          </article>
+
+          <!-- Favorite Colors -->
+          <article class="card about-card">
+            <div>
+              <div class="meta-bar">
+                <span class="tag tag-mint">Favorite Colors</span>
+                <span class="stat-pill">Click to Copy</span>
+              </div>
+              <h3 class="font-head">Cyan &amp; Mint</h3>
+              <p class="card-note">Tap a color swatch to copy its hex code.</p>
+            </div>
+            <div class="swatches">
+              <button type="button" class="swatch-btn swatch-cyan" onclick="copyHex('#06B6D4', 'Cyan')">
+                <div class="swatch-title">Cyan</div>
+                <div class="swatch-code">#06B6D4</div>
+              </button>
+              <button type="button" class="swatch-btn swatch-mint" onclick="copyHex('#10B981', 'Mint')">
+                <div class="swatch-title">Mint</div>
+                <div class="swatch-code">#10B981</div>
+              </button>
+            </div>
+          </article>
+
+          <!-- Favorite Animal: Grey Rabbit -->
+          <article class="card about-card">
+            <div>
+              <div class="meta-bar">
+                <span class="tag tag-cyan">Favorite Animal</span>
+                <span class="stat-pill" id="rabbit-count">Jumps: 0</span>
+              </div>
+              <h3 class="font-head">Grey Rabbit</h3>
+              <p class="card-note">Click the bunny every time to jump right away!</p>
+            </div>
+
+            <div class="rabbit-stage">
+              <button type="button" id="rabbit-btn" class="rabbit-btn" aria-label="Jump Grey Rabbit">
+                <svg class="rabbit-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Grey tail -->
+                  <circle cx="34" cy="112" r="11" fill="#E2E8F0" stroke="#64748B" stroke-width="2.2" />
+                  <!-- Long bunny ears -->
+                  <g transform="rotate(-8 64 38)">
+                    <ellipse cx="64" cy="38" rx="9" ry="30" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" />
+                    <ellipse cx="64" cy="40" rx="4.5" ry="21" fill="#F9A8D4" />
+                  </g>
+                  <g transform="rotate(8 92 38)">
+                    <ellipse cx="92" cy="38" rx="9" ry="30" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" />
+                    <ellipse cx="92" cy="40" rx="4.5" ry="21" fill="#F9A8D4" />
+                  </g>
+                  <!-- Grey body -->
+                  <ellipse cx="78" cy="110" rx="28" ry="20" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" />
+                  <!-- Hind feet -->
+                  <ellipse cx="58" cy="131" rx="15" ry="7" fill="#94A3B8" stroke="#64748B" stroke-width="2" />
+                  <ellipse cx="96" cy="132" rx="16" ry="7" fill="#94A3B8" stroke="#64748B" stroke-width="2" />
+                  <!-- Head -->
+                  <circle cx="80" cy="76" r="23" fill="#CBD5E1" stroke="#64748B" stroke-width="2.2" />
+                  <!-- Eyes & cute nose -->
+                  <circle cx="71" cy="74" r="3.5" fill="#0F172A" />
+                  <circle cx="89" cy="74" r="3.5" fill="#0F172A" />
+                  <ellipse cx="80" cy="80" rx="3.8" ry="2.6" fill="#F472B6" />
+                  <path d="M76.5 84.5C78 86.5 79.5 86.5 80 84.5C80.5 86.5 82 86.5 83.5 84.5" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Sports: Swimming -->
+          <article class="card about-card">
+            <div>
+              <div class="meta-bar">
+                <span class="tag tag-cyan">Swimming</span>
+                <span class="stat-pill"><span id="swim-progress-pct">0%</span> • <span id="swim-timer">0.0s</span></span>
+              </div>
+              <h3 class="font-head">Click to Swim Race</h3>
+              <p class="card-note">Pick a stroke and click/tap the pool or button to reach the finish line.</p>
+
+              <div class="strokes-row" role="group" aria-label="Swimming Strokes">
+                <button type="button" class="stroke-btn active" data-stroke="Freestyle">Freestyle (Fastest)</button>
+                <button type="button" class="stroke-btn" data-stroke="Butterfly">Butterfly (Fast)</button>
+                <button type="button" class="stroke-btn" data-stroke="Backstroke">Backstroke (Steady+)</button>
+                <button type="button" class="stroke-btn" data-stroke="Breaststroke">Breaststroke (Steady)</button>
+              </div>
+              <div id="stroke-pace-note" class="stroke-pace-note">
+                Freestyle covers 11.5% per click (fastest stroke).
+              </div>
+            </div>
+
+            <div id="pool-lane" class="pool-box" aria-label="Swim pool lane">
+              <span class="pool-label" id="pool-stroke-label">Freestyle • 0%</span>
+              <div class="finish-strip"></div>
+              <span class="finish-tag">FINISH</span>
+
+              <div id="swimmer-box" class="swimmer-wrap">
+                <!-- Real-person swimmer SVG -->
+                <svg class="swimmer-svg" viewBox="0 0 70 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 34C10 29 18 39 26 34C34 29 42 39 50 34C57 30 63 36 68 33V50H2V34Z" fill="#0891B2" opacity="0.55" />
+                  <path d="M8 29L24 26L42 25L49 27" stroke="#D99B72" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M20 27L31 25.8" stroke="#10B981" stroke-width="6" stroke-linecap="round" />
+                  <circle cx="52" cy="22" r="6.2" fill="#D99B72" />
+                  <path d="M46 21.5C46 17.5 49 16 52.5 16C56 16 58.5 18 58.5 21.5H46Z" fill="#06B6D4" />
+                  <path d="M41 25L32 16L22 22" stroke="#D99B72" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+
+            <div id="swim-status" class="swim-status">Click or tap to start swimming!</div>
+
+            <div style="display: flex; gap: 8px;">
+              <button type="button" id="swim-action-btn" class="btn-main" style="flex: 1;">Click to Swim</button>
+              <button type="button" id="swim-reset-btn" class="btn-sub">Reset</button>
+            </div>
+          </article>
+
+          <!-- Sports: Basketball Switchable Shot Mode -->
+          <article class="card about-card">
+            <div>
+              <div class="meta-bar">
+                <span class="tag tag-mint">Basketball</span>
+                <span class="stat-pill">Score: <span id="hoops-score">0</span></span>
+              </div>
+              <h3 class="font-head">Hoops Shot Mode</h3>
+              <p class="card-note">Choose a shot type, then drag the ball to the hoop or tap Shoot.</p>
+
+              <div class="shot-modes-row" role="group" aria-label="Basketball Shot Modes">
+                <button type="button" class="shot-mode-btn active" data-mode="layup" data-points="1">Lay-Up (+1)</button>
+                <button type="button" class="shot-mode-btn" data-mode="three" data-points="3">3-Pointer (+3)</button>
+                <button type="button" class="shot-mode-btn" data-mode="pointer" data-points="2">A Pointer (+2)</button>
+              </div>
+            </div>
+
+            <div id="court-box" class="court-box">
+              <div id="hoop-area" class="hoop-area">
+                <div class="backboard-panel"></div>
+                <div class="rim-bar"></div>
+                <div class="net-lines"></div>
+              </div>
+
+              <button type="button" id="ball-btn" class="ball-drag-btn" aria-label="Drag basketball into hoop">
+                <svg class="ball-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="22" cy="22" r="20" fill="#f97316" stroke="#9a3412" stroke-width="2" />
+                  <path d="M22 2V42M2 22H42M8 7C14 14 14 30 8 37M36 7C30 14 30 30 36 37" stroke="#7c2d12" stroke-width="1.6" />
+                </svg>
+              </button>
+            </div>
+
+            <div id="shot-feedback" class="shot-feedback">Mode: Lay-Up (+1 pt)</div>
+
+            <div style="display: flex; gap: 8px;">
+              <button type="button" id="layup-btn" class="btn-main" style="flex: 1;">Shoot Lay-Up (+1)</button>
+              <button type="button" id="hoops-reset-btn" class="btn-sub">Reset</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. Projects Section
+         ===================================================================== -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="projects-top">
+          <div>
+            <h2 class="section-title">Projects</h2>
+            <p class="section-sub">Filter between Roblox and YouTube projects.</p>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-pill active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="roblox">Roblox</button>
+            <button type="button" class="filter-pill" data-filter="youtube">YouTube</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Survive The Lava (Roblox) -->
+          <article class="card project-card" data-category="roblox">
+            <div>
+              <div class="roblox-profile-banner">
+                <div class="roblox-profile-badge">LAVA</div>
+                <div class="roblox-profile-meta">
+                  <div class="roblox-profile-name">Survive The Lava</div>
+                  <div class="roblox-profile-sub">Platform: Roblox • ID: 136843302405982</div>
+                  <div class="roblox-profile-chips">
+                    <span class="roblox-chip">Survival Obby</span>
+                    <span class="roblox-chip">Status: Live</span>
+                  </div>
+                </div>
+              </div>
+              <div class="project-media" style="margin-top: 12px; background: linear-gradient(135deg, #0891b2 0%, #f59e0b 55%, #dc2626 100%);">
+                <svg viewBox="0 0 400 180" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block;" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="35" y="72" width="85" height="14" rx="5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+                  <rect x="160" y="54" width="90" height="14" rx="5" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5" />
+                  <rect x="285" y="76" width="80" height="14" rx="5" fill="#34d399" stroke="#ffffff" stroke-width="1.5" />
+                  <path d="M0 134C70 122 140 146 210 134C280 122 340 144 400 132V180H0V134Z" fill="#ef4444" />
+                </svg>
+                <div class="project-media-overlay">
+                  <span class="tag tag-cyan" style="align-self: flex-start;">Roblox Game Profile</span>
+                  <h3 class="project-title">Survive The Lava</h3>
+                </div>
+              </div>
+              <div class="project-body">
+                Jump across platforms and stay above the rising lava in my Roblox survival obby.
+              </div>
+            </div>
+            <div class="project-footer">
+              <a
+                href="https://www.roblox.com/games/136843302405982/Survive-The-Lava"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-main"
+              >
+                Play on Roblox
+              </a>
+              <button
+                type="button"
+                class="btn-sub"
+                onclick="copyLink('https://www.roblox.com/games/136843302405982/Survive-The-Lava', 'Survive The Lava link')"
+              >
+                Copy Link
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: Automatic Watering System (YouTube) -->
+          <article class="card project-card" data-category="youtube">
+            <div>
+              <div id="media-watering" class="project-media">
+                <img
+                  src="https://i.ytimg.com/vi/mXydu0n54DA/hqdefault.jpg"
+                  alt="Automatic Watering System YouTube thumbnail"
+                  class="project-img"
+                  onerror="this.onerror=null; this.src='https://placehold.co/640x360/06b6d4/ffffff?text=Automatic+Watering+System';"
+                />
+                <div class="project-media-overlay">
+                  <span class="tag tag-mint" style="align-self: flex-start;">YouTube</span>
+                  <h3 class="project-title">Automatic Watering System</h3>
+                </div>
+              </div>
+              <div class="project-body">
+                Watch my Automatic Watering System video showcase on YouTube or play right here.
+              </div>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn-main" onclick="toggleVideo('media-watering', 'mXydu0n54DA', 'Automatic Watering System')">
+                Play Video
+              </button>
+              <a
+                href="https://youtu.be/mXydu0n54DA?si=_EhuAcpqBMvsGWs1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-sub"
+              >
+                Watch
+              </a>
+              <button
+                type="button"
+                class="btn-sub"
+                onclick="copyLink('https://youtu.be/mXydu0n54DA?si=_EhuAcpqBMvsGWs1', 'Automatic Watering System link')"
+              >
+                Copy Link
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Text Base Adventure (YouTube) -->
+          <article class="card project-card" data-category="youtube">
+            <div>
+              <div id="media-adventure" class="project-media">
+                <img
+                  src="https://i.ytimg.com/vi/ZJ1xFQ6aZ-o/hqdefault.jpg"
+                  alt="Text Base Adventure YouTube thumbnail"
+                  class="project-img"
+                  onerror="this.onerror=null; this.src='https://placehold.co/640x360/10b981/ffffff?text=Text+Base+Adventure';"
+                />
+                <div class="project-media-overlay">
+                  <span class="tag tag-mint" style="align-self: flex-start;">YouTube</span>
+                  <h3 class="project-title">Text Base Adventure</h3>
+                </div>
+              </div>
+              <div class="project-body">
+                Explore choices and story paths in my Text Base Adventure video.
+              </div>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="btn-main" onclick="toggleVideo('media-adventure', 'ZJ1xFQ6aZ-o', 'Text Base Adventure')">
+                Play Video
+              </button>
+              <a
+                href="https://youtu.be/ZJ1xFQ6aZ-o?si=Cvt5-MvdrSD4CJz4"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-sub"
+              >
+                Watch
+              </a>
+              <button
+                type="button"
+                class="btn-sub"
+                onclick="copyLink('https://youtu.be/ZJ1xFQ6aZ-o?si=Cvt5-MvdrSD4CJz4', 'Text Base Adventure link')"
+              >
+                Copy Link
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast-bar" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 0. Toast, Clipboard, Passcode Gate ('8888'), Say Hi Modal & About Helpers
+    // =========================================================================
+    const PASSCODE = '8888';
+    let enteredPin = '';
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      if (toastTimer !== null) {
+        clearTimeout(toastTimer);
+      }
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function copyHex(hex, name) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(hex).then(
+          () => showToast(`Copied ${name} (${hex})`),
+          () => {
+            if (copyTextFallback(hex)) showToast(`Copied ${name} (${hex})`);
+          }
+        );
+      } else if (copyTextFallback(hex)) {
+        showToast(`Copied ${name} (${hex})`);
+      }
+    }
+
+    function copyLink(url, label) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(url).then(
+          () => showToast(`Copied ${label}`),
+          () => {
+            if (copyTextFallback(url)) showToast(`Copied ${label}`);
+          }
+        );
+      } else if (copyTextFallback(url)) {
+        showToast(`Copied ${label}`);
+      }
+    }
+
+    const lockScreen = document.getElementById('lock-screen');
+    const lockBox = document.getElementById('lock-box');
+    const lockHint = document.getElementById('lock-hint');
+    const directInput = document.getElementById('passcode-direct-input');
+
+    function renderPinDots() {
+      for (let i = 0; i < 4; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if (!dot) continue;
+        if (i < enteredPin.length) {
+          dot.textContent = '•';
+          dot.classList.add('filled');
+        } else {
+          dot.textContent = '';
+          dot.classList.remove('filled');
+        }
+      }
+    }
+
+    function triggerLockShake(msg) {
+      if (lockHint) {
+        lockHint.textContent = msg || 'Incorrect passcode. Try again.';
+      }
+      if (lockBox) {
+        lockBox.classList.remove('shake');
+        void lockBox.offsetWidth;
+        lockBox.classList.add('shake');
+      }
+      enteredPin = '';
+      if (directInput) {
+        directInput.value = '';
+      }
+      renderPinDots();
+    }
+
+    function unlockSite() {
+      enteredPin = '';
+      if (directInput) {
+        directInput.value = '';
+      }
+      if (lockHint) {
+        lockHint.textContent = '';
+      }
+      renderPinDots();
+      if (lockScreen) {
+        lockScreen.classList.add('unlocked');
+      }
+      showToast('Unlocked!');
+    }
+
+    function lockSite() {
+      enteredPin = '';
+      if (directInput) {
+        directInput.value = '';
+      }
+      if (lockHint) {
+        lockHint.textContent = '';
+      }
+      renderPinDots();
+      if (lockScreen) {
+        lockScreen.classList.remove('unlocked');
+      }
+    }
+
+    function verifyPin(candidate) {
+      const clean = String(candidate || '').trim();
+      if (clean === PASSCODE) {
+        unlockSite();
+        return true;
+      }
+      triggerLockShake('Incorrect passcode. Try again.');
+      return false;
+    }
+
+    function appendDigit(digit) {
+      if (!/^[0-9]$/.test(digit)) return;
+      if (enteredPin.length >= 4) {
+        enteredPin = '';
+      }
+      if (lockHint) {
+        lockHint.textContent = '';
+      }
+      enteredPin += digit;
+      if (directInput) {
+        directInput.value = enteredPin;
+      }
+      renderPinDots();
+      if (enteredPin.length === 4) {
+        verifyPin(enteredPin);
+      }
+    }
+
+    function clearPin() {
+      enteredPin = '';
+      if (directInput) {
+        directInput.value = '';
+      }
+      if (lockHint) {
+        lockHint.textContent = '';
+      }
+      renderPinDots();
+    }
+
+    document.querySelectorAll('.key-btn[data-digit]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        appendDigit(btn.getAttribute('data-digit'));
+      });
+    });
+
+    const pinClearBtn = document.getElementById('pin-clear-btn');
+    if (pinClearBtn) {
+      pinClearBtn.addEventListener('click', clearPin);
+    }
+
+    const pinEnterBtn = document.getElementById('pin-enter-btn');
+    if (pinEnterBtn) {
+      pinEnterBtn.addEventListener('click', () => {
+        const candidate = directInput && directInput.value.length > 0 ? directInput.value : enteredPin;
+        verifyPin(candidate);
+      });
+    }
+
+    const directForm = document.getElementById('passcode-direct-form');
+    if (directForm) {
+      directForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        verifyPin(directInput ? directInput.value : enteredPin);
+      });
+    }
+
+    if (directInput) {
+      directInput.addEventListener('input', () => {
+        const digitsOnly = directInput.value.replace(/\D/g, '').slice(0, 4);
+        directInput.value = digitsOnly;
+        enteredPin = digitsOnly;
+        if (lockHint) {
+          lockHint.textContent = '';
+        }
+        renderPinDots();
+        if (enteredPin.length === 4) {
+          verifyPin(enteredPin);
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const isLocked = lockScreen && !lockScreen.classList.contains('unlocked');
+      if (!isLocked) return;
+      if (document.activeElement === directInput) return;
+
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        appendDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        enteredPin = enteredPin.slice(0, -1);
+        if (directInput) directInput.value = enteredPin;
+        renderPinDots();
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        verifyPin(enteredPin);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        clearPin();
+      }
+    });
+
+    const lockSiteBtn = document.getElementById('lock-site-btn');
+    if (lockSiteBtn) {
+      lockSiteBtn.addEventListener('click', lockSite);
+    }
+
+    // Say Hi Modal
+    const hiModal = document.getElementById('hi-modal');
+    const openHiBtn = document.getElementById('open-hi-btn');
+    const closeHiBtn = document.getElementById('close-hi-btn');
+    const hiForm = document.getElementById('hi-form');
+    const hiConfirmation = document.getElementById('hi-confirmation');
+
+    if (openHiBtn && hiModal) {
+      openHiBtn.addEventListener('click', () => {
+        if (hiConfirmation) hiConfirmation.textContent = '';
+        hiModal.classList.add('open');
+      });
+    }
+    if (closeHiBtn && hiModal) {
+      closeHiBtn.addEventListener('click', () => {
+        hiModal.classList.remove('open');
+      });
+    }
+    if (hiModal) {
+      hiModal.addEventListener('click', (e) => {
+        if (e.target === hiModal) {
+          hiModal.classList.remove('open');
+        }
+      });
+    }
+    if (hiForm) {
+      hiForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = (document.getElementById('hi-name').value || '').trim();
+        if (hiConfirmation) {
+          hiConfirmation.textContent = `Thanks${nameVal ? ', ' + nameVal : ''}! Note received.`;
+        }
+        hiForm.reset();
+        showToast('Note sent!');
+      });
+    }
+
+    // Auto-updating October 15 Age (Born Oct 15, 2014 -> Age 12 in Dec 2026)
+    function updateOct15Age() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth(); // October is index 9
+      const day = now.getDate();
+
+      let age = year - 2014;
+      if (month < 9 || (month === 9 && day < 15)) {
+        age -= 1;
+      }
+
+      const heroAge = document.getElementById('hero-age');
+      const aboutAgeHeading = document.getElementById('about-age-heading');
+      const ageDisplay = document.getElementById('age-display');
+      const nextBdayText = document.getElementById('next-bday-text');
+
+      if (heroAge) heroAge.textContent = String(age);
+      if (aboutAgeHeading) aboutAgeHeading.textContent = String(age);
+      if (ageDisplay) ageDisplay.textContent = String(age);
+
+      let nextOct15Year = year;
+      if (month > 9 || (month === 9 && day >= 15)) {
+        nextOct15Year = year + 1;
+      }
+      if (nextBdayText) {
+        nextBdayText.textContent = `Updates every Oct 15 (next: Oct 15, ${nextOct15Year}) • Click to celebrate`;
+      }
+    }
+
+    function spawnAgeConfetti() {
+      const colors = ['#06b6d4', '#10b981', '#22d3ee', '#34d399', '#f59e0b'];
+      for (let i = 0; i < 20; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        const startX = window.innerWidth * (0.3 + Math.random() * 0.4);
+        const startY = window.innerHeight * 0.35;
+        piece.style.left = `${startX}px`;
+        piece.style.top = `${startY}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        document.body.appendChild(piece);
+
+        const tx = (Math.random() - 0.5) * 240;
+        const ty = -80 - Math.random() * 140;
+        const rot = (Math.random() - 0.5) * 540;
+
+        if (typeof piece.animate === 'function') {
+          const anim = piece.animate(
+            [
+              { transform: 'translate(0, 0) rotate(0deg)', opacity: 1 },
+              { transform: `translate(${tx}px, ${ty + 180}px) rotate(${rot}deg)`, opacity: 0 }
+            ],
+            { duration: 850, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'forwards' }
+          );
+          anim.onfinish = () => piece.remove();
+        } else {
+          setTimeout(() => piece.remove(), 850);
+        }
+      }
+    }
+
+    const ageCard = document.getElementById('age-card');
+    if (ageCard) {
+      ageCard.addEventListener('click', () => {
+        spawnAgeConfetti();
+        showToast('Birthday cheer!');
+      });
+    }
+    updateOct15Age();
+
+    // Grey Rabbit Instant Jump Counter
+    let rabbitJumps = 0;
+    let rabbitAnim = null;
+    const rabbitBtn = document.getElementById('rabbit-btn');
+    const rabbitCountEl = document.getElementById('rabbit-count');
+
+    function triggerRabbitJump() {
+      rabbitJumps += 1;
+      if (rabbitCountEl) {
+        rabbitCountEl.textContent = `Jumps: ${rabbitJumps}`;
+      }
+      if (!rabbitBtn) return;
+
+      if (typeof rabbitBtn.animate === 'function') {
+        if (rabbitAnim) {
+          rabbitAnim.cancel();
+        }
+        rabbitAnim = rabbitBtn.animate(
+          [
+            { transform: 'translateY(0) scale(1, 1)' },
+            { transform: 'translateY(3px) scale(1.1, 0.9)', offset: 0.18 },
+            { transform: 'translateY(-40px) scale(0.94, 1.06)', offset: 0.52 },
+            { transform: 'translateY(0) scale(1, 1)' }
+          ],
+          { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      } else {
+        rabbitBtn.classList.remove('rabbit-hop-anim');
+        void rabbitBtn.offsetWidth;
+        rabbitBtn.classList.add('rabbit-hop-anim');
+      }
+    }
+
+    if (rabbitBtn) {
+      rabbitBtn.addEventListener('click', triggerRabbitJump);
+    }
+
+    // =========================================================================
+    // 5. Swimming Click-to-Swim Race (Stroke-Scaled Progress + Seconds Timer)
+    // =========================================================================
+    const STROKE_CONFIG = {
+      Freestyle: {
+        stepPct: 11.5,
+        note: 'Freestyle covers 11.5% per click (fastest stroke).'
+      },
+      Butterfly: {
+        stepPct: 9.2,
+        note: 'Butterfly covers 9.2% per click (fast power stroke).'
+      },
+      Backstroke: {
+        stepPct: 7.8,
+        note: 'Backstroke covers 7.8% per click (steady rhythm).'
+      },
+      Breaststroke: {
+        stepPct: 6.4,
+        note: 'Breaststroke covers 6.4% per click (steady glide).'
+      }
+    };
+
+    let selectedStroke = 'Freestyle';
+    let swimProgressPct = 0;
+    let swimElapsedSec = 0;
+    let swimStarted = false;
+    let swimFinished = false;
+    let swimTimerInterval = null;
+    let swimStartTimestamp = null;
+
+    const poolLane = document.getElementById('pool-lane');
+    const swimmerBox = document.getElementById('swimmer-box');
+    const swimProgressEl = document.getElementById('swim-progress-pct');
+    const swimTimerEl = document.getElementById('swim-timer');
+    const swimStatusEl = document.getElementById('swim-status');
+    const strokePaceNoteEl = document.getElementById('stroke-pace-note');
+    const poolStrokeLabel = document.getElementById('pool-stroke-label');
+    const swimActionBtn = document.getElementById('swim-action-btn');
+
+    function stopSwimClock() {
+      if (swimTimerInterval !== null) {
+        clearInterval(swimTimerInterval);
+        swimTimerInterval = null;
+      }
+    }
+
+    function startSwimClockIfNeeded() {
+      if (swimStarted || swimFinished) return;
+      swimStarted = true;
+      swimStartTimestamp = performance.now() - swimElapsedSec * 1000;
+      swimTimerInterval = setInterval(() => {
+        if (!swimStarted || swimFinished) return;
+        swimElapsedSec = (performance.now() - swimStartTimestamp) / 1000;
+        swimTimerEl.textContent = `${swimElapsedSec.toFixed(1)}s`;
+      }, 100);
+    }
+
+    function renderSwimRaceUI() {
+      const roundedPct = Math.round(swimProgressPct);
+      const laneWidth = poolLane ? poolLane.clientWidth : 280;
+      const maxTravel = Math.max(20, laneWidth - 88);
+      const px = maxTravel * (Math.min(100, swimProgressPct) / 100);
+      const bobY = swimStarted && !swimFinished ? Math.sin(swimProgressPct * 0.7) * 3.5 : 0;
+
+      if (swimmerBox) {
+        swimmerBox.style.transform = `translate(${px}px, calc(-50% + ${bobY}px))`;
+      }
+      if (swimProgressEl) {
+        swimProgressEl.textContent = `${roundedPct}%`;
+      }
+      if (swimTimerEl) {
+        swimTimerEl.textContent = `${swimElapsedSec.toFixed(1)}s`;
+      }
+      if (poolStrokeLabel) {
+        poolStrokeLabel.textContent = `${selectedStroke} • ${roundedPct}%`;
+      }
+      if (strokePaceNoteEl) {
+        strokePaceNoteEl.textContent = STROKE_CONFIG[selectedStroke].note;
+      }
+    }
+
+    function handleSwimClick() {
+      if (swimFinished) return;
+
+      startSwimClockIfNeeded();
+
+      const step = STROKE_CONFIG[selectedStroke].stepPct;
+      swimProgressPct = Math.min(100, swimProgressPct + step);
+
+      if (swimProgressPct >= 100) {
+        swimProgressPct = 100;
+        swimFinished = true;
+        swimStarted = false;
+        if (swimStartTimestamp !== null) {
+          swimElapsedSec = (performance.now() - swimStartTimestamp) / 1000;
+        }
+        stopSwimClock();
+        renderSwimRaceUI();
+        swimActionBtn.textContent = 'Finished!';
+        swimStatusEl.textContent = `Finished ${selectedStroke} (100%) in ${swimElapsedSec.toFixed(1)}s!`;
+        showToast(`${selectedStroke} finished in ${swimElapsedSec.toFixed(1)}s!`);
+        return;
+      }
+
+      renderSwimRaceUI();
+      swimStatusEl.textContent = `Keep clicking! ${selectedStroke}: ${Math.round(swimProgressPct)}%`;
+    }
+
+    function resetSwim() {
+      stopSwimClock();
+      swimStarted = false;
+      swimFinished = false;
+      swimProgressPct = 0;
+      swimElapsedSec = 0;
+      swimStartTimestamp = null;
+      swimActionBtn.textContent = 'Click to Swim';
+      swimStatusEl.textContent = 'Click or tap to start swimming!';
+      renderSwimRaceUI();
+    }
+
+    document.querySelectorAll('.stroke-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedStroke = btn.getAttribute('data-stroke');
+        document.querySelectorAll('.stroke-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        resetSwim();
+      });
+    });
+
+    swimActionBtn.addEventListener('click', handleSwimClick);
+    if (poolLane) {
+      poolLane.addEventListener('click', handleSwimClick);
+    }
+    document.getElementById('swim-reset-btn').addEventListener('click', resetSwim);
+    window.addEventListener('resize', renderSwimRaceUI);
+    renderSwimRaceUI();
+
+    // =========================================================================
+    // 6. Basketball Switchable Shot Mode (Lay-Up +1, 3-Pointer +3, A Pointer +2)
+    // =========================================================================
+    const SHOT_MODES = {
+      layup: {
+        label: 'Lay-Up',
+        points: 1,
+        buttonText: 'Shoot Lay-Up (+1)',
+        summary: 'Mode: Lay-Up (+1 pt)'
+      },
+      three: {
+        label: '3-Pointer',
+        points: 3,
+        buttonText: 'Shoot 3-Pointer (+3)',
+        summary: 'Mode: 3-Pointer (+3 pts)'
+      },
+      pointer: {
+        label: 'A Pointer',
+        points: 2,
+        buttonText: 'Shoot A Pointer (+2)',
+        summary: 'Mode: A Pointer (+2 pts)'
+      }
+    };
+
+    let currentShotMode = 'layup';
+    let hoopsScore = 0;
+    let dragging = false;
+    let wasDragged = false;
+    let dx = 0;
+    let dy = 0;
+
+    const courtBox = document.getElementById('court-box');
+    const hoopArea = document.getElementById('hoop-area');
+    const ballBtn = document.getElementById('ball-btn');
+    const hoopsScoreEl = document.getElementById('hoops-score');
+    const layupBtn = document.getElementById('layup-btn');
+    const shotFeedbackEl = document.getElementById('shot-feedback');
+
+    function updateShotModeUI() {
+      const cfg = SHOT_MODES[currentShotMode];
+      if (layupBtn) {
+        layupBtn.textContent = cfg.buttonText;
+      }
+      if (shotFeedbackEl && hoopsScore === 0) {
+        shotFeedbackEl.textContent = cfg.summary;
+      }
+    }
+
+    function resetBall() {
+      ballBtn.style.left = '22px';
+      ballBtn.style.bottom = '18px';
+      ballBtn.style.top = 'auto';
+    }
+
+    function isNearHoop() {
+      const b = ballBtn.getBoundingClientRect();
+      const h = hoopArea.getBoundingClientRect();
+      const cx = b.left + b.width / 2;
+      const cy = b.top + b.height / 2;
+      return cx >= h.left - 16 && cx <= h.right + 16 && cy >= h.top - 16 && cy <= h.bottom + 20;
+    }
+
+    function scoreCurrentShot() {
+      const cfg = SHOT_MODES[currentShotMode];
+      hoopsScore += cfg.points;
+      hoopsScoreEl.textContent = String(hoopsScore);
+      resetBall();
+      const pointLabel = cfg.points === 1 ? '+1 pt' : `+${cfg.points} pts`;
+      if (shotFeedbackEl) {
+        shotFeedbackEl.textContent = `Swish! ${cfg.label} (${pointLabel})!`;
+      }
+      showToast(`${cfg.label} (${pointLabel})!`);
+    }
+
+    function startDrag(clientX, clientY) {
+      const rect = ballBtn.getBoundingClientRect();
+      dragging = true;
+      wasDragged = false;
+      dx = clientX - rect.left;
+      dy = clientY - rect.top;
+    }
+
+    function moveDrag(clientX, clientY) {
+      if (!dragging) return;
+      wasDragged = true;
+      const cRect = courtBox.getBoundingClientRect();
+      let left = clientX - cRect.left - dx;
+      let top = clientY - cRect.top - dy;
+      left = Math.max(4, Math.min(left, cRect.width - ballBtn.offsetWidth - 4));
+      top = Math.max(4, Math.min(top, cRect.height - ballBtn.offsetHeight - 4));
+      ballBtn.style.bottom = 'auto';
+      ballBtn.style.left = `${left}px`;
+      ballBtn.style.top = `${top}px`;
+      hoopArea.classList.toggle('ready', isNearHoop());
+    }
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      hoopArea.classList.remove('ready');
+      if (isNearHoop()) {
+        scoreCurrentShot();
+      } else {
+        if (!wasDragged) {
+          scoreCurrentShot();
+        } else {
+          resetBall();
+        }
+      }
+    }
+
+    document.querySelectorAll('.shot-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const modeKey = btn.getAttribute('data-mode');
+        if (!SHOT_MODES[modeKey]) return;
+        currentShotMode = modeKey;
+        document.querySelectorAll('.shot-mode-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        updateShotModeUI();
+      });
+    });
+
+    ballBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      ballBtn.setPointerCapture(e.pointerId);
+      startDrag(e.clientX, e.clientY);
+    });
+    ballBtn.addEventListener('pointermove', (e) => moveDrag(e.clientX, e.clientY));
+    ballBtn.addEventListener('pointerup', endDrag);
+    ballBtn.addEventListener('pointercancel', endDrag);
+
+    layupBtn.addEventListener('click', scoreCurrentShot);
+    document.getElementById('hoops-reset-btn').addEventListener('click', () => {
+      hoopsScore = 0;
+      hoopsScoreEl.textContent = '0';
+      resetBall();
+      if (shotFeedbackEl) {
+        shotFeedbackEl.textContent = SHOT_MODES[currentShotMode].summary;
+      }
+    });
+
+    updateShotModeUI();
+
+    // =========================================================================
+    // 7. Projects Filter & YouTube Embed Player
+    // =========================================================================
+    document.querySelectorAll('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const filter = pill.getAttribute('data-filter');
+        document.querySelectorAll('.filter-pill').forEach((p) => p.classList.toggle('active', p === pill));
+        document.querySelectorAll('.project-card').forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+        });
+      });
+    });
+
+    function toggleVideo(boxId, videoId, title) {
+      const box = document.getElementById(boxId);
+      if (!box) return;
+
+      if (box.querySelector('iframe')) {
+        const tagText = boxId === 'media-watering' ? 'Automatic Watering System' : 'Text Base Adventure';
+        box.innerHTML = `
+          <img
+            src="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg"
+            alt="${title} YouTube thumbnail"
+            class="project-img"
+            onerror="this.onerror=null; this.src='https://placehold.co/640x360/06b6d4/ffffff?text=${encodeURIComponent(tagText)}';"
+          />
+          <div class="project-media-overlay">
+            <span class="tag tag-mint" style="align-self: flex-start;">YouTube</span>
+            <h3 class="project-title">${title}</h3>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <button type="button" class="close-video-btn" onclick="toggleVideo('${boxId}', '${videoId}', '${title}')">Close</button>
+        <iframe
+          src="https://www.youtube.com/embed/${videoId}?autoplay=1"
+          title="${title}"
+          style="width: 100%; height: 100%; border: 0; display: block;"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      `;
+    }
+  </script>
+</body>
+</html>
